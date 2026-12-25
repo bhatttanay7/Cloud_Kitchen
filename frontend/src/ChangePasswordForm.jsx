@@ -1,9 +1,28 @@
 import { useState } from "react";
-import { ArrowRight, LockKeyhole } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, LockKeyhole } from "lucide-react";
 import { api } from "./api";
 
 export default function ChangePasswordForm({ notify }) {
   const [saving, setSaving] = useState(false);
+  const [visible, setVisible] = useState({});
+
+  function toggle(field) {
+    setVisible((current) => ({ ...current, [field]: !current[field] }));
+  }
+
+  function passwordInput(name, autocomplete, label) {
+    return (
+      <label>
+        {label}
+        <span className="password-field">
+          <input name={name} type={visible[name] ? "text" : "password"} autoComplete={autocomplete} minLength={name === "currentPassword" ? 1 : 8} maxLength={128} required />
+          <button type="button" className="password-toggle" onClick={() => toggle(name)} aria-label={`${visible[name] ? "Hide" : "Show"} ${label.toLowerCase()}`} aria-pressed={Boolean(visible[name])}>
+            {visible[name] ? <EyeOff size={18} /> : <Eye size={18} />}
+          </button>
+        </span>
+      </label>
+    );
+  }
 
   async function submit(event) {
     event.preventDefault();
@@ -39,18 +58,9 @@ export default function ChangePasswordForm({ notify }) {
         </div>
       </div>
       <form className="password-change-form" onSubmit={submit}>
-        <label>
-          Current password
-          <input name="currentPassword" type="password" autoComplete="current-password" minLength={1} maxLength={128} required />
-        </label>
-        <label>
-          New password
-          <input name="newPassword" type="password" autoComplete="new-password" minLength={8} maxLength={128} required />
-        </label>
-        <label>
-          Confirm new password
-          <input name="confirmPassword" type="password" autoComplete="new-password" minLength={8} maxLength={128} required />
-        </label>
+        {passwordInput("currentPassword", "current-password", "Current password")}
+        {passwordInput("newPassword", "new-password", "New password")}
+        {passwordInput("confirmPassword", "new-password", "Confirm new password")}
         <button className="button button-primary" type="submit" disabled={saving}>
           {saving ? "Saving..." : "Update password"} <ArrowRight size={16} />
         </button>

@@ -1,7 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useCallback, useEffect, useState } from "react";
 import { Link, NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import { ArrowDown, ArrowRight, ArrowUp, Check, ChefHat, CircleUserRound, Clock3, LayoutDashboard, LogOut, Menu as MenuIcon, Moon, Plus, Search, Settings as SettingsIcon, ShoppingBag, Sparkles, Sun, UtensilsCrossed, X, } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, Check, ChefHat, CircleUserRound, Clock3, Eye, EyeOff, LayoutDashboard, LogOut, Menu as MenuIcon, Moon, Plus, Search, Settings as SettingsIcon, ShoppingBag, Sparkles, Sun, UtensilsCrossed, X, } from "lucide-react";
 import Swal from "sweetalert2";
 import { api, clearAuthToken, getAuthToken } from "./api";
 import CartPage from "./CartPage";
@@ -309,6 +309,7 @@ function AuthPage({ mode, onAuth, notify }) {
     const navigate = useNavigate();
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
     async function submit(event) {
         event.preventDefault();
         setError("");
@@ -335,7 +336,40 @@ function AuthPage({ mode, onAuth, notify }) {
             setBusy(false);
         }
     }
-    return _jsxs("section", { className: "auth-page", children: [_jsxs("div", { className: "auth-image", children: [_jsx("img", { src: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85", alt: "A freshly prepared meal" }), _jsxs("div", { children: [_jsx("span", { children: "COOKED WITH A LITTLE MORE CARE" }), _jsxs("h2", { children: ["Pull up a", _jsx("br", {}), _jsx("em", { children: "chair." })] })] })] }), _jsxs("div", { className: "auth-panel", children: [_jsxs("div", { className: "eyebrow", children: [_jsx("span", { className: "eyebrow-line" }), " ", mode === "login" ? "NICE TO SEE YOU AGAIN" : "YOUR TABLE IS WAITING"] }), _jsx("h1", { children: mode === "login" ? "Welcome back." : "Come on in." }), _jsx("p", { children: mode === "login" ? "Your next favourite meal is just around the corner." : "A little account makes ordering the good stuff easy." }), _jsxs("form", { onSubmit: submit, children: [mode === "register" && _jsxs("label", { children: ["Your name", _jsx("input", { name: "name", autoComplete: "name", required: true, placeholder: "How should we say hello?" })] }), _jsxs("label", { children: ["Email address", _jsx("input", { name: "email", type: "email", autoComplete: "email", required: true, placeholder: "you@example.com" })] }), _jsxs("label", { children: ["Password", _jsx("input", { name: "password", type: "password", minLength: 8, autoComplete: mode === "login" ? "current-password" : "new-password", required: true, placeholder: "At least 8 characters" })] }), error && _jsx("div", { className: "form-error", children: error }), _jsxs("button", { className: "button button-primary auth-submit", disabled: busy, children: [busy ? "One moment..." : mode === "login" ? "Sign in" : "Create my account", " ", _jsx(ArrowRight, { size: 16 })] })] }), _jsx("div", { className: "auth-swap", children: mode === "login" ? _jsxs(_Fragment, { children: ["New around here? ", _jsx(Link, { to: "/register", children: "Make yourself at home" })] }) : _jsxs(_Fragment, { children: ["Already have a seat? ", _jsx(Link, { to: "/login", children: "Sign in here" })] }) })] })] });
+    return (
+        <section className="auth-page">
+            <div className="auth-image">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="A freshly prepared meal" />
+                <div><span>COOKED WITH A LITTLE MORE CARE</span><h2>Pull up a<br /><em>chair.</em></h2></div>
+            </div>
+            <div className="auth-panel">
+                <div className="eyebrow"><span className="eyebrow-line" /> {mode === "login" ? "NICE TO SEE YOU AGAIN" : "YOUR TABLE IS WAITING"}</div>
+                <h1>{mode === "login" ? "Welcome back." : "Come on in."}</h1>
+                <p>{mode === "login" ? "Your next favourite meal is just around the corner." : "A little account makes ordering the good stuff easy."}</p>
+                <form onSubmit={submit}>
+                    {mode === "register" && (
+                        <label>Your name<input name="name" autoComplete="name" required placeholder="How should we say hello?" /></label>
+                    )}
+                    <label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></label>
+                    <label>Password
+                        <span className="password-field">
+                            <input name="password" type={showPassword ? "text" : "password"} minLength={8} autoComplete={mode === "login" ? "current-password" : "new-password"} required placeholder="At least 8 characters" />
+                            <button type="button" className="password-toggle" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
+                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                            </button>
+                        </span>
+                    </label>
+                    {error && <div className="form-error">{error}</div>}
+                    <button className="button button-primary auth-submit" disabled={busy}>
+                        {busy ? "One moment..." : mode === "login" ? "Sign in" : "Create my account"} <ArrowRight size={16} />
+                    </button>
+                </form>
+                <div className="auth-swap">
+                    {mode === "login" ? <>New around here? <Link to="/register">Make yourself at home</Link></> : <>Already have a seat? <Link to="/login">Sign in here</Link></>}
+                </div>
+            </div>
+        </section>
+    );
 }
 function Orders({ user, notify }) {
     const [orders, setOrders] = useState([]);

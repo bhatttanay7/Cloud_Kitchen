@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Eye, EyeOff } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { api, storeAuthToken } from "./api";
 
 export default function LoginPage({ onAuth, notify }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
   async function submit(event) {
@@ -47,7 +48,14 @@ export default function LoginPage({ onAuth, notify }) {
         <p>Your next favourite meal is just around the corner.</p>
         <form onSubmit={submit}>
           <label>Email address<input name="email" type="email" autoComplete="email" required placeholder="you@example.com" /></label>
-          <label>Password<input name="password" type="password" autoComplete="current-password" required placeholder="Your password" /></label>
+          <label>Password
+            <span className="password-field">
+              <input name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required placeholder="Your password" />
+              <button type="button" className="password-toggle" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </span>
+          </label>
           <div className="login-options">
             <label className="remember-me"><input name="rememberMe" type="checkbox" /> Remember me</label>
           </div>
