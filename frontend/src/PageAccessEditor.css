@@ -1,0 +1,13 @@
+.page-access-editor { padding-top: 18px; border-top: 1px solid var(--line); }
+.page-role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 14px; margin-top: 16px; }
+.page-role-card { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
+.page-role-card h3 { margin: 0 0 13px; font-size: 12px; }
+.page-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.page-option { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; min-height: 32px; padding: 5px 7px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 9px; }
+.page-option > span { min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
+.page-state-button { flex: 0 0 auto; padding: 5px 7px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--muted); font-size: 8px; line-height: 1; white-space: nowrap; cursor: pointer; }
+.page-state-button.active { border-color: color-mix(in srgb, var(--green) 38%, var(--line)); background: color-mix(in srgb, var(--green) 12%, transparent); color: var(--green); }
+.page-state-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.page-order-list { margin-top: 16px; border-top: 1px solid var(--line); }
+.page-order-list .nav-editor-row { gap: 8px; padding: 7px 0; }
+.page-order-list .nav-editor-row > b { font-size: 10px; line-height: 1.35; }
