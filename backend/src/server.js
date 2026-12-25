@@ -1,4 +1,4 @@
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
 import Fastify from "fastify";
 import cors from "@fastify/cors";
@@ -305,12 +305,14 @@ app.addHook("onClose", async () => pool.end());
 
 try {
     await initializeDatabase();
-    const frontendDist = resolve(process.cwd(), "frontend", "dist");
+    const frontendDist = fileURLToPath(new URL("../../frontend/dist", import.meta.url));
     if (existsSync(frontendDist)) {
         await app.register(fastifyStatic, {
             root: frontendDist,
-            wildcard: false,
+            index: "index.html",
+            wildcard: true,
         });
+        app.get("/", async (_request, reply) => reply.sendFile("index.html"));
         app.setNotFoundHandler((request, reply) => {
             if (request.raw.url?.startsWith("/api/"))
                 return reply.code(404).send({ error: "API route not found." });
